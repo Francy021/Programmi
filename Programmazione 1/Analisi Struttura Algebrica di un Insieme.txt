@@ -285,7 +285,7 @@ void stampa(int inf, int modulo, int scelta, int neutro, int commutativo, int se
     }
     printf("\n\n");
     if(!chiusura) {
-        printf("L'operazione interna alla struttura algebrica non è definita per ogni elemento di Z modulo m.");
+        printf("L'operazione interna alla struttura algebrica non è definita per ogni elemento di Z modulo m.\n");
         printf("Non esiste elemento neutro\n");
         return;
     }
