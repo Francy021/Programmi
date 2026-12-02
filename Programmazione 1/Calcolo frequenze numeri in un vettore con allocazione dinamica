@@ -1,0 +1,30 @@
+// Calcolo frequenze numeri in un vettore con allocazione dinamica
+#include <stdio.h>
+#include <stdlib.h>
+int *frequenze(int *, int *);
+
+int main() {
+    int dati[]={3, 1, 3, 5, 0, 5, 5, -1}; 
+    int *freq, max=dati[0];
+    printf("Calcolo frequenze numeri in un vettore con allocazione dinamica\n----------------------\n");
+    freq=frequenze(dati, &max);
+    if(freq==NULL) return 1;
+    printf("Frequenze numeri:\n");
+    for(int i=0; i<=max; i++)
+        printf("Numero %d = %d\n", i, freq[i]);
+    free(freq);
+    return 0;
+}
+
+int *frequenze(int *a, int *max) {
+    int *v, i;
+    for(i=1; a[i]!=-1; i++)
+        if(*max<a[i])
+            *max=a[i];
+    v=calloc(*max+1, sizeof(int));
+    for(i=0; i<=*max+1; i++)
+        for(int j=0; j<=*max+1; j++)
+            if(i==a[j])
+                v[i]+=1;
+    return v;
+}
