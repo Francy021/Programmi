@@ -1,0 +1,52 @@
+//Prefisso stringa con Record
+#include <stdio.h> 
+#include <string.h> 
+#include <stdlib.h> 
+#define MAX 7 
+ 
+typedef struct { 
+    char *str1; 
+    char *str2; 
+} info; 
+ 
+int cancStr(char *data[], char *ptr, char **ptrStr); 
+info copyRec(char * ptr, char *ptrStr); 
+void stampa(info rec); 
+void freeRec(info rec); 
+
+int main() { 
+    char *data[MAX]={"aaabexg", "bgdsjdf", "dweart", "pfofydb", "nfhsgase456xhdgsrdi","uetaavd", "vcfsxk"}, *ptr="bgd", *ptrStr;
+    info rec;
+    if(cancStr(data,ptr,&ptrStr)) { 
+        rec=copyRec(ptr,ptrStr); 
+        stampa(rec); 
+        freeRec(rec); 
+    }    
+}
+
+int cancStr(char *data[], char *ptr, char **ptrStr) {
+    for(int i=0; i<MAX; i++)
+        if(!strncmp(*(data+i), ptr, strlen(ptr))) {
+            *ptrStr=malloc(sizeof(strlen(*(data+i))));
+            strcpy(*ptrStr, *(data+i));
+            *(data+i)=NULL;
+            return 1;
+        }
+    return 0;
+} 
+
+info copyRec(char *ptr, char *ptrStr) {
+    info temp;
+    temp.str1=ptr;
+    temp.str2=ptrStr;
+    return temp;
+} 
+
+void stampa(info rec) {
+    printf("Prefisso: %s\n", rec.str1);
+    printf("Stringa con prefisso: %s", rec.str2);
+}
+
+void freeRec(info rec) {
+    free(rec.str2);
+}
