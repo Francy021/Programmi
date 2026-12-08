@@ -28,8 +28,9 @@ int main() {
         if(cmpRec(elenco,uno)) { 
             printf("Lo studente %s è incluso nell'elenco\n",uno.cognome); 
             copyRec(uno, &copiaUno); 
-            stampa(uno); 
-        } 
+            stampa(uno);
+            free(copiaUno);
+        }
         else
         printf("Nessuno studente trovato, copia non effettuata\n");  
     }
@@ -65,8 +66,11 @@ int cmpRec(char **Elenco, studente Studente) {
 
 void copyRec(studente Studente, newStudente **NewStudente) {
     (*NewStudente)=malloc(sizeof(newStudente));
+    if(*NewStudente) {
     (*NewStudente)->matricola=Studente.matricola;
     (*NewStudente)->mediaVoti=Studente.mediaVoti;
+    }
+    else exit(0);
 }
 
 void stampa (studente Studente) {
