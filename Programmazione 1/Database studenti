@@ -1,0 +1,74 @@
+//Database studenti
+#include <stdio.h> 
+#include <stdlib.h> 
+#include <string.h>
+
+typedef struct { 
+    int matricola; 
+    char cognome[10]; 
+    char nome[10]; 
+    float mediaVoti; 
+} studente; 
+
+typedef struct { 
+    int matricola; 
+    float mediaVoti; 
+} newStudente;
+
+int update (studente *Studente); 
+int cmpRec(char **Elenco, studente Studente); 
+void copyRec(studente Studente, newStudente **NewStudente); 
+void stampa(studente Studente); 
+
+int main() { 
+    studente uno; 
+    newStudente  *copiaUno; 
+    char  *elenco[]={"Bianchi","Rossi","Verde"}; 
+    if(update(&uno)) { 
+        if(cmpRec(elenco,uno)) { 
+            printf("Lo studente %s è incluso nell'elenco\n",uno.cognome); 
+            copyRec(uno, &copiaUno); 
+            stampa(uno); 
+        } 
+        else
+        printf("Nessuno studente trovato, copia non effettuata\n");  
+    }
+    else
+        printf("Nessun dato inserito\n");
+    return 0; 
+}
+
+int update (studente *Studente) {
+    int scelta;
+    printf("Si desidera inserire un nuovo studente? Si'=1, No=0\n");
+    scanf("%d", &scelta);
+    if(scelta) {
+        printf("Inserisci numero matricola: ");
+        scanf("%d", &Studente->matricola);
+        printf("Inserisci cognome studente (Max 9 lettere): ");
+        scanf("%s", &Studente->cognome);
+        printf("Inserisci nome studente (Max 9 lettere): ");
+        scanf("%s", &Studente->nome);
+        printf("Inserisci media dei voti: ");
+        scanf("%f", &Studente->mediaVoti);
+        return 1;
+    }
+    return 0;
+}
+
+int cmpRec(char **Elenco, studente Studente) {
+    for(int i=0; i<3; i++)
+        if(strncmp(Elenco[i], Studente.cognome, strlen(Studente.cognome))==0)
+            return 1;
+    return 0;
+}
+
+void copyRec(studente Studente, newStudente **NewStudente) {
+    (*NewStudente)=malloc(sizeof(newStudente));
+    (*NewStudente)->matricola=Studente.matricola;
+    (*NewStudente)->mediaVoti=Studente.mediaVoti;
+}
+
+void stampa (studente Studente) {
+    printf("\nMatricola: %d\nCognome: %s\nNome: %s\nMedia Voti: %.2f", Studente.matricola, Studente.cognome, Studente.nome, Studente.mediaVoti);
+}
