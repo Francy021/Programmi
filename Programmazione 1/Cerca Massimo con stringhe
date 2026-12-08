@@ -1,0 +1,49 @@
+//Cerca Massimo con stringhe
+#include <stdio.h> 
+#include <string.h> 
+#include <stdlib.h> 
+#define MAX 5 
+char * cercaMax(char *data[]); 
+char * cercaPref(char *data[], char *pref); 
+char * copyMax(char *MaxString); 
+void stampa_out(char *ptr, char *str); 
+int main() 
+{ 
+char *data[MAX]={"bgdsjdf","pfofydb","nfhsgase456xhdgsrdi","uetaavd","vcfsxk"}, *MaxString, *pref="uet", *ptrPref; 
+MaxString=cercaMax(data); 
+ptrPref=cercaPref(data,pref); 
+stampa_out(data, ptrPref); 
+MaxString=copyMax(MaxString); 
+printf("La stringa più lunga è %s\n", MaxString); 
+}
+
+char * cercaMax(char *data[]) {
+    char *max=data[0];
+    for(int i=1; i<MAX; i++) {
+        if(strncmp(max, data[i])<0)
+            max=data[i];
+    }
+    return max;
+}
+
+char * cercaPref (char *data[], char *pref) {
+    for(int i=0; i<MAX; i++)
+        if(strncmp(*(data+i), pref, strlen(pref))==0)
+            return *(data+i);
+    return NULL;
+}
+
+char * copyMax (char *MaxString) {
+    char *stringa=calloc(strlen(MaxString)+1, sizeof(char));
+    if(stringa) {
+        strcpy(stringa, MaxString);
+        return stringa;
+    }
+    else exit(0);
+}
+
+void stampa_out(char *ptr, char *str) {
+    if(ptr!=NULL)
+        if(str!=NULL)
+            printf("La stringa che contiene il prefisso è %s\n", str);
+}
